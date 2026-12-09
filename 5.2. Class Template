@@ -1,0 +1,45 @@
+#include<iostream>
+using namespace std;
+
+template <class T>
+class Calculator
+{
+    T a, b;
+
+public:
+    void accept()
+    {
+        cout<<"Enter two values:"<<endl;
+        cin>> a >> b;
+    }
+
+    T addition()
+    {
+        return a + b;
+    }
+
+    T larger()
+    {
+        return (a > b);
+    }
+
+    void display()
+    {
+        cout<<"Addition = "<<addition()<<endl;
+        cout<<"Larger value = "<<larger()<<endl;
+    }
+};
+
+int main()
+{
+   
+    cout<<"Integer Calculator"<<endl;
+    c1.accept();
+    c1.display();
+
+    cout<<"Float Calculator"<<endl;
+    c2.accept();
+    c2.display();
+
+    return 0;
+}
