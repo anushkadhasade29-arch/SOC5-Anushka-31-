@@ -1,0 +1,88 @@
+#include<iostream>
+using namespace std;
+
+int main()
+{
+    int choice;
+
+    cout<<"1. Division by Zero"<<endl;
+    cout<<"2. Bank Withdrawal"<<endl;
+    cout<<"3. Multiple Exception"<<endl;
+
+    cout<<"Enter your choice:";
+    cin>>choice;
+
+    try
+    {
+        if (choice == 1)
+        {
+            int a, b;
+            cout<<"Enter two numbers:";
+            cin>> a >> b;
+
+            if (b == 0)
+                throw b;
+
+            cout<<"Division = "<< a / b <<endl;
+        }
+
+        else if (choice == 2)
+        {
+            int balance, amount;
+
+            cout<<"Enter bank balance:";
+            cin>>balance;
+
+            cout<<"Enter withdrawal amount:";
+            cin>>amount;
+
+            if (amount <= 0)
+                throw "Invalid withdrawal amount!";
+
+            if (amount > balance)
+                throw "Insufficient bank balance!";
+
+            balance = balance - amount;
+
+            cout<<"Withdrawal successful!"<<endl;
+            cout<<"Remaining balance = "<<balance<<endl;
+        }
+
+        else if (choice == 3)
+        {
+            int age;
+            cout<<"Enter age:";
+            cin>>age;
+
+            if (age < 0)
+                throw age;
+
+            if (age > 100)
+                throw "Age is out of range!";
+
+            cout<<"Valid age = "<<age<<endl;
+        }
+
+        else
+        {
+            throw "Invalid choice!";
+        }
+    }
+
+    catch (int x)
+    {
+        cout<<"Exception caught: Invalid integer value!"<<endl;
+    }
+
+    catch (const char* msg)
+    {
+        cout<<"Exception caught:"<<msg<<endl;
+    }
+
+    catch (...)
+    {
+        cout<<"Unknown exception occurred!"<<endl;
+    }
+
+    return 0;
+}
